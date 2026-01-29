@@ -1,0 +1,53 @@
+{
+  "name": "playwright-bdd-migration",
+  "version": "1.0.0",
+  "description": "Automated migration from browser JS tests to Playwright BDD",
+  "type": "module",
+  "scripts": {
+    "analyze": "node scripts/analyze-tests.js",
+    "migrate:single": "node scripts/migrate-single.js",
+    "migrate:all": "node scripts/migrate-all.js",
+    "migrate:fix": "node scripts/fix-broken-tests.js",
+    "migrate:validate": "npx gherkin-lint tests/features/**/*.feature",
+    "migrate:full": "npm run analyze && npm run migrate:all && npm run generate:steps && npm run migrate:validate",
+    "generate:steps": "node scripts/generate-steps.js",
+    "generate:pages": "node scripts/generate-page-objects.js",
+    "test": "npx bddgen && npx playwright test",
+    "test:headed": "npx bddgen && npx playwright test --headed",
+    "test:debug": "npx bddgen && npx playwright test --debug",
+    "test:ui": "npx bddgen && npx playwright test --ui",
+    "test:report": "npx playwright show-report",
+    "lint": "eslint . --ext .ts,.js",
+    "lint:fix": "eslint . --ext .ts,.js --fix",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npx playwright install"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.41.0",
+    "playwright-bdd": "^6.6.0",
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3",
+    "ts-node": "^10.9.2",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint-plugin-playwright": "^0.22.1",
+    "prettier": "^3.2.4",
+    "gherkin-lint": "^4.2.4",
+    "glob": "^10.3.10",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1",
+    "inquirer": "^9.2.12",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1"
+  },
+  "dependencies": {
+    "@cucumber/gherkin": "^28.0.0",
+    "@cucumber/messages": "^24.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
